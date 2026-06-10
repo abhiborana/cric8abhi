@@ -1,3 +1,4 @@
+import Navbar from "@/components/organisms/navbar";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { Montserrat } from "next/font/google";
@@ -17,7 +18,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={cn("antialiased " + font.className)}>
       <body className="min-h-full flex flex-col">
-        <TooltipProvider>{children}</TooltipProvider>
+        <TooltipProvider>
+          <Navbar />
+          {children}
+        </TooltipProvider>
       </body>
     </html>
   );
