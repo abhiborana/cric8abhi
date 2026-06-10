@@ -17,7 +17,12 @@ import {
   ItemTitle,
 } from "@/components/ui/item";
 import { getStatusClassName } from "@/lib/classHelpers";
-import { formatNumber, getScoreString, keyToValue } from "@/lib/helpers";
+import {
+  formatNumber,
+  getMatchState,
+  getScoreString,
+  keyToValue,
+} from "@/lib/helpers";
 import { cn } from "@/lib/utils";
 import { formatDate, formatDistanceToNow, isPast, isToday } from "date-fns";
 import Link from "next/link";
@@ -50,7 +55,6 @@ export default async function Home({ searchParams }) {
         ))}
       </div>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 p-4">
-        {/* https://crex.com/cricket-live-score/afg-vs-ind-1st-odi-afghanistan-tour-of-india-2026-match-updates-10ZD */}
         {liveMatches
           .filter((match) => (s ? match.q === s : true))
           .map((match) => (
@@ -62,7 +66,18 @@ export default async function Home({ searchParams }) {
             >
               <Card className="shrink-0 w-full flex-1 h-full">
                 <CardHeader>
-                  <CardTitle>{keyToValue(match.q, "s", "short")}</CardTitle>
+                  <CardTitle>
+                    {getMatchState(match.d, match.n) === "live" && (
+                      <Badge
+                        variant="destructive"
+                        className="animate-pulse mr-2"
+                      >
+                        <span className="size-2 rounded-full bg-red-500" />
+                        Live
+                      </Badge>
+                    )}
+                    {keyToValue(match.q, "s", "short")}
+                  </CardTitle>
                   <CardDescription className={"line-clamp-1"}>
                     {formatNumber(match.e)} {match.fo} |{" "}
                     {keyToValue(match.v, "v", "name")}

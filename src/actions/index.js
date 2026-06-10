@@ -25,12 +25,15 @@ export const getIV4 = async ({ matchKey }) => {
 };
 
 export const getSV3 = async ({ matchKey }) => {
-  const res = await fetch(`${process.env.API_URL}/v3/getSV3?key=${matchKey}`, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
+  const res = await fetch(
+    `${process.env.API_URL}/v3/getSV3?key=${matchKey.toUpperCase()}`,
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
     },
-  }).then((res) => res.json());
+  ).then((res) => res.json());
 
   return res;
 };
@@ -82,6 +85,32 @@ export const getPreLiveStats = async ({
       t1f,
       t2f,
       vf,
+    }),
+  }).then((res) => res.json());
+
+  return res;
+};
+
+export const getHomeMapData = async ({
+  lc = "en",
+  p = [],
+  s = [],
+  t = [],
+  v = [],
+  u = [],
+}) => {
+  const res = await fetch(`https://oc.crickapi.com/mapping/getHomeMapData`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      lc,
+      p,
+      s,
+      t,
+      v,
+      u,
     }),
   }).then((res) => res.json());
 

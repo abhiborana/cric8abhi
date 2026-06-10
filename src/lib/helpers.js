@@ -56,3 +56,15 @@ export const getScoreString = (score) => {
   if (score.includes("!")) scoreStr = scoreStr.replace("!", "");
   return scoreStr;
 };
+
+export function getMatchState(d, n) {
+  const nNum = typeof n === "string" ? parseInt(n, 10) : n;
+  if (nNum === 8) return "completed";
+  if (nNum === 9) return "abandoned";
+  if (nNum === 30) return "stumps";
+  if (nNum === 4 || nNum === 18) return "live";
+  if (nNum === 4) return "live";
+  // d=1 with n=0 → upcoming; d=2 with n=0 means unusual (treat as completed)
+  if (d === 2) return "completed";
+  return "upcoming";
+}

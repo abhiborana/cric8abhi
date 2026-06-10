@@ -1,7 +1,7 @@
 "use client";
 
-const ClientLog = ({ data, type = "log" }) => {
-  console[type](data);
+const ClientLog = ({ data, type = "log", title = "log " }) => {
+  console[type](title, data);
   return null;
 };
 
