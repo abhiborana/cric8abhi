@@ -132,10 +132,7 @@ const LiveScore = async ({ params }) => {
           </CardDescription>
         </CardFooter>
       </Card>
-      <Tabs
-        defaultValue={isActive ? "live" : "scorecard"}
-        className="w-full container"
-      >
+      <Tabs defaultValue={"commentary"} className="w-full container">
         <TabsList>
           <TabsTrigger value="live">Live</TabsTrigger>
           <TabsTrigger value="scorecard">Scorecard</TabsTrigger>

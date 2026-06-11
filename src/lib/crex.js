@@ -186,3 +186,20 @@ export function remapLiveMatches(liveMatches = [], DATA = {}) {
   );
   return remappedMatches;
 }
+
+export const getTossUpdate = (value, teamA, teamB) => {
+  switch (value) {
+    case "^0":
+      return `${teamA} opt to bat`;
+    case "^1":
+      return `${teamA} opt to field`;
+    case "^2":
+      return `${teamB} opt to bat`;
+    case "^3":
+      return `${teamB} opt to field`;
+    case "$q":
+      return "Match abandoned";
+    default:
+      return `Yet to start`;
+  }
+};
